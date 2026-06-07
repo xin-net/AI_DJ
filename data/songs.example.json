@@ -1,0 +1,22 @@
+{
+  "songs": [
+    {
+      "id": "sample_001",
+      "title": "小幸运",
+      "artist": "田馥甄",
+      "album": "我的少女时代 电影原声带"
+    },
+    {
+      "id": "sample_002",
+      "title": "平凡之路",
+      "artist": "朴树",
+      "album": "平凡之路"
+    },
+    {
+      "id": "sample_003",
+      "title": "Fix You",
+      "artist": "Coldplay",
+      "album": "X&Y"
+    }
+  ]
+}

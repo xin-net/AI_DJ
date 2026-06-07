@@ -1,0 +1,43 @@
+# Secrets and local runtime config
+backend/.env
+backend/.env.local
+.env
+.env.local
+
+# Local database and user data
+backend/app.db
+data/songs.json
+data/music_style.md
+data/netease_music_links.json
+data/cache/
+data/debug/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node dependencies
+node_modules/
+third_party/netease_api_service/node_modules/
+
+# Temporary/generated files
+.tmp/
+tmp/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Local virtualenvs
+.venv/
+venv/
+env/
+# Unused local clone
+third_party/NeteaseCloudMusicApi/
+
+# Private/product source docs
+docs/*.docx

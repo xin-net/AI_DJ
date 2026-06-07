@@ -1,0 +1,92 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>心频电台 Moodwave AI Radio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <button id="sidebarToggleBtn" class="sidebar-toggle" type="button" aria-label="打开历史侧栏">菜单</button>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+  <aside id="meDrawer" class="me-drawer" aria-hidden="true">
+    <div class="me-drawer-head">
+      <h2>我的音乐画像</h2>
+      <button id="meCloseBtn" class="ghost small-btn" type="button">关闭</button>
+    </div>
+    <div class="me-block">
+      <h3>音乐风格</h3>
+      <div id="styleKeywords" class="keyword-list"></div>
+      <div id="styleProfile" class="style-profile"></div>
+    </div>
+  </aside>
+
+  <main class="app-shell chat-shell">
+    <aside class="history-sidebar">
+      <div class="sidebar-brand">
+        <p class="eyebrow">Moodwave AI Radio</p>
+        <h1>心频电台</h1>
+        <button id="newChatBtn" class="ghost small-btn new-chat-btn" type="button">新对话</button>
+      </div>
+      <div class="sidebar-history">
+        <h2>历史对话</h2>
+        <div id="historyList" class="history-list"></div>
+      </div>
+      <div class="sidebar-footer">
+      <button id="meToggleBtn" class="me-toggle" type="button">我</button>
+      </div>
+    </aside>
+
+    <section class="panel chat-panel">
+      <div class="chat-session-header">
+        <div class="state-scene">
+          <span id="stateHint" class="chat-state-text">现在想听什么？</span>
+          <span id="stateMascot" class="state-mascot idle" aria-hidden="true">
+            <i class="mascot-head"></i>
+            <i class="mascot-body"></i>
+            <i class="mascot-arm left"></i>
+            <i class="mascot-arm right"></i>
+            <i class="mascot-deck"></i>
+            <i class="mascot-record"></i>
+          </span>
+        </div>
+        <span class="state-badge state-idle" id="stateBadge"><i aria-hidden="true"></i>IDLE</span>
+      </div>
+      <div id="chatMessages" class="chat-messages" aria-live="polite">
+        <article class="chat-message assistant">
+          <span class="bubble-label">DJ</span>
+          <div class="bubble">现在想听什么？我来给你安排。</div>
+        </article>
+        <div id="liveContent" class="live-content playback-card" hidden></div>
+        <article id="playlistCard" class="chat-message assistant playlist-card" hidden>
+          <span class="bubble-label">DJ · 本轮歌单</span>
+          <div class="bubble playlist-bubble">
+            <div id="bufferStatus" class="buffer-status"></div>
+            <ol id="playlistList"></ol>
+          </div>
+        </article>
+        <article id="memoryPrompt" class="chat-message assistant memory-prompt" hidden>
+          <span class="bubble-label">DJ · 记忆</span>
+          <div class="bubble memory-bubble">
+            <p>这次要记入你的音乐画像吗？</p>
+            <div class="actions compact-actions">
+              <button id="rememberBtn">记住</button>
+              <button id="skipMemoryBtn" class="ghost">先不记</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="chat-composer">
+        <textarea id="userInput" placeholder=""></textarea>
+        <button id="sendBtn">发送</button>
+      </div>
+      <p id="instantReply" class="instant"></p>
+    </section>
+  </main>
+
+  <audio id="globalAudio" class="global-audio" preload="auto" playsinline hidden></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>

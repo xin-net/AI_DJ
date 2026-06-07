@@ -1,0 +1,33 @@
+services:
+  ai-dj-app:
+    image: ${AI_DJ_APP_IMAGE:-ai-dj-app:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - ./backend/.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      NETEASE_MUSIC_ENABLED: "true"
+      NETEASE_MUSIC_AUDIO_ENABLED: "true"
+      NETEASE_MUSIC_AUDIO_API_BASE: http://netease-api:3000
+    volumes:
+      - ./backend/app.db:/app/backend/app.db
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - netease-api
+    restart: unless-stopped
+
+  netease-api:
+    image: ${NETEASE_API_IMAGE:-ai-dj-netease-api:latest}
+    build:
+      context: ./third_party/netease_api_service
+      dockerfile: Dockerfile
+    environment:
+      PORT: 3000
+    expose:
+      - "3000"
+    restart: unless-stopped
